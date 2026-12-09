@@ -12,6 +12,8 @@ The latest 30 October Desktop refresh includes updated role instructions and ski
 
 On 5 November, RC.3 gained `aesir-tui-0.2.0-rc.3-bundled.tgz`: the unchanged TUI package with its production dependencies included. The TUI installer now uses it and no longer runs npm or contacts the npm registry, so it works on machines that block npm. The TUI itself, Host archives, Desktop and AESIR Term are unchanged; existing TUI installations need no action. `SHA256SUMS` and `release-manifest.json` list the new file.
 
+On 9 December, the macOS Apple Silicon Desktop downloads (`aesir-red-0.2.0-rc.3-mac-arm64.dmg` and `aesir-red-0.2.0-rc.3-mac-arm64.zip`) were refreshed from `09eb02a30925` (based on `3f07749ea73c`) to remove the `@aesir-red/dsh-desktop` application name and `Electron` runtime token from the in-app browser's `User-Agent`, presenting a standard desktop Chromium `User-Agent`. macOS Intel, Linux Desktop, Host archives, the standalone TUI and AESIR Term retain their previous files.
+
 ### Choose an installation
 
 Use the [Desktop downloads](INSTALL.md#aesir-red-desktop) or the [one-command TUI installer](INSTALL.md#install-tui). [AESIR Term](INSTALL.md#aesir-term) is an optional dedicated terminal app. Manual engine archives are for [advanced setup](ADVANCED.md#manual-runtime-and-tui-installation); the TUI installer selects and installs the correct one automatically.
@@ -24,7 +26,7 @@ AESIR Term component version is **0.1.0**, build **0.1.0+263e61468158**. This bu
 
 `SHA256SUMS` covers published component artifacts. [Installation](INSTALL.md#download-and-verify) shows checksum commands. A checksum establishes that the file matches the release's recorded bytes; it is separate from Apple signing/notarization or target execution tests.
 
-The latest 30 October Desktop preset source is `3f07749ea73c`. `BUILD-INFO.json` records the packaged-file comparisons, runtime checks and startup checks for each download and retains the earlier refresh qualification separately. The full TUI handoff GUI matrix below was not repeated for this preset refresh.
+The latest 30 October Desktop preset source is `3f07749ea73c`; the 9 December macOS Apple Silicon browser `User-Agent` refresh is built from `09eb02a30925` on top of `3f07749ea73c` and passed native packaged runtime and GUI Sidebar Browser `User-Agent` checks. `BUILD-INFO.json` records the packaged-file comparisons, runtime checks and startup checks for each download and retains the earlier refresh qualification separately. The full TUI handoff GUI matrix below was not repeated for these refreshes.
 
 The Desktop refresh retains version `0.2.0-rc.3` and the existing download filenames. Existing RC.3 users must manually replace Desktop; automatic version checks do not install an equal-version replacement. Follow [refresh instructions](INSTALL.md#data-updates-and-removal), downloading fresh files and `SHA256SUMS` together. An unchanged version string alone does not identify replacement bytes; use the artifact hash and recorded source revision.
 
